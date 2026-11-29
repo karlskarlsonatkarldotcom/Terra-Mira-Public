@@ -23,24 +23,43 @@ I do NOT use AI for asset generation or game design.
 
 The game is free to download under releases.  Phase 1 will always be free and is intended as a demo.
 
-The highlights of the current systems are:
+I am currently between phase 1 and 2, adding pawn systems and expanding content for the existing systems.  Here are the current highlights
 
-* **Basic Crafting**
-* **Basic automated NPC hauling**
-* **Basic spell system and summons**
-* **CDDA style pocket system**
-* **Interleaved AP/combat system**
-* **Advanced Combat System with blood, wounds, and body part logic**
-* **Modern mouse controls and mouse wheel zoom/stepping**
-* **Attribute system inspired by D&D**
-* **Leveling system**
+**Advanced Combat System**
 
-as well as most of the basics you'd expect
+Built on D&D style dice rolls, attacks are rolled against enemy AC and then another d20 is rolled to determine which body part is hit.  There is currently head, torso, and limbs (two arms two legs), head hits are rare (19 - 20), limb hits are most common (1 - 11).
 
-The current game loop is a defend the inn scenario
-* basic inn defense against orc waves ending with a boss wave
-* involves a friendly courier who drops off supplies on an interval for the player to craft potions
-* survive until the final wave
+There is a wound system based on the damage the attack deals relative to the current health of the body part.  There are 3 tiers of wounds; light, moderate, and critical.  There are also damage types; currently sharp, blunt, pierce, and magical which will be expanded in the future to frost/heat/acid/other types.  Sharp and pierce wounds can cause severe bleeding with a progressive penalty system for blood loss.
+
+Damage resistance to these types exists on armor as well as Kenshi style coverage (Hauberk covers 100% of torso, 75% of arms, 25% of legs for example)  Since wounds are based on damage dealt to body part relative to that parts current HP, armor and DR greatly reduces wound chance.
+
+**Undead Minions**
+
+You can raise fallen entities as undead under your control.  They can aquire exp/levels and use equipment/be equipped by the player.
+
+**Vitals Simulation**
+
+Currently stamina, energy/fatigue, and encumbrance are currently implemented.  Pain and hunger are coming soon, and morale is a major system in the near future that will greatly impact pawn behavior.
+
+**Building Destruction**
+
+Walls/fences can be destroyed and NPCs will target them if they know a valid target is behind them and there is no better path to take.  Basic building construction and more generally material gathering/crafting is coming soon.
+
+**Pawn Behaviors**
+
+Worker NPCs will haul items to designated storage areas, haul corpses to a zone south of the inn, and clean blood.  Working on hooking undead minions and mud golems into this logic and also UI controls to set which jobs they do.  Also, functionality for the player to switch these behaviors on for their own character at willl.
+
+**Pocket Inventory**
+
+CDDA style nested inventory systems with smart insert/equip logic.  Will soon have basic waterfall templates so picked up items default to the "best" container, i.e. biggest container with highest weight reduction that can hold the item first.
+
+**Defend the Inn**
+
+Waves of orcs/goblins will attack from the basement until a cave in occurs and new paths open up below.  Once the enemies there are killed, a large raid will occur on ground level with 100+ enemies.  Allies will show up to assist but this will not be an easy battle.
+
+**Technical Stuff**
+
+Plane is my custom C++ ECS engine using spdlog for logging and SDL3/Dear imgui for rendering/UI.  It uses a recycled generational entity ID/paged sparse set system inspired by EnTT.  Structural change logic is strictly packetized/command buffered and general engine logic is deterministic/single threaded to prevent data corruption/race conditions/other weird crap.  Pathfinding is octile A* with a mostly allocation free scratchpad and indexed min heap setup.
 
 There is a help card in the game that explains the controls and has more information
 
