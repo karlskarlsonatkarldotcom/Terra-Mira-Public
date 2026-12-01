@@ -72,33 +72,24 @@ There is a help card in the game that explains the controls and has more informa
 https://discord.gg/VPCpfkkDzW
 
 ## WHAT I'M CURRENTLY WORKING ON
-0.2.3 is OUT
+0.2.4 is OUT
 
 UP NEXT IS
 
-### NPC RANGED COMBAT
+### CONSTRUCTION/BUILDING EXPANSION
+Already done, read about it here (https://terramiradev.itch.io/terra-mira/devlog/1821148/buildings-and-construction)
 
-NPCs can now fire their bows/use throwing weapons.  The goblins archers stay in optimal range for their bows and fire and have skirmish mode logic.  The comitatenses should prefer to use their plumbata when possible but will not skirmish for it; once enemies are in melee range they will switch to melee combat until no enemies are within melee range.
+### PAIN
+Pain will be added in a form similar to CDDA, a 0 to 100 bucket that with another TIERED PENALTY SYSTEM and hook into the wound system for each different wound/damage type
 
-### REST/ENERGY
+### CONTENT PASS AND PHASE 1 WRAP UP
+I'll be doing a general pass/long playtesting period to see how everything feels/works together.  Adding new things and tweaking existing things as needed so everything feels fun and satisfying.
 
-Energy has been implemented as a - 100 to 100 bar so that entities need 7 hours of sleep to recover 17 hours of being awake.  Activity/injury/other things can deplete energy faster.  There's also a tiered debt penalty system so that fatigue/exhaustion can build up below 0 energy.  This debt can be paid off with spells/consumables and also just by sleeping longer than 7 hours.  Stamina is hooked into energy at a rate of 1000 stamina spent equaling 30 minutes of sleep debt, which comes out to ~7% energy.
+Then I'm gonna put a bow on phase 1 and launch a steam page with 0.2.5 as the permanent demo.  There will be a few updates/fixes after that like JSON updates for modding/player customization and other UI stuff, but after pain and a bit more content/spells/items are added thats the end of phase 1 content/system wise.
 
-### ENCUMBRANCE
+Phase 2 will begin with a map expansion, expanded building/crafting, hunger/food, and material gathering and updates from there will be much more colony sim focused vs combat/roguelike focused for a while.  Basically, I feel there's plenty of content/systems supporting combat in the game, and very few supporting non-combat so thats the first thing I wanna fix in phase 2.  
 
-There is now an equip load/carry capacity based on strength at 4kg per point.  Carry capacity is 2x equip load.  Dragging things (items, furniture, corpses, eventually injured actors) is being worked on now and just adds the weight of the object directly to your equip load.  There is no hard limit on equip load but there is a tiered penalty system based on % of equip load, with over 200% giving a -50% AP and -50% exert threshold debuff which means you'll work very slowly while running out of stamina very fast.
-
-### EXPANDED NPC LOGIC
-
-Currently working/testing new logic for actors to drag/haul corpses to specific zones.  Once that works logic will be added for workers to clean blood up.  The idea is to give them everything needed to clean up after the big battle.
-
-### CONSTRUCTION
-
-Will be adding some basic building materials so that the fences/walls can be rebuilt after the battle and so that the NPCs do it automatically.  Also there's a simple bedroll that can be placed to sleep wherever.
-
-### NPC SPELLCASTERS
-
-This is unfortunately gonna have to wait a while lol I do NOT have enough spells to make this interesting currently and worker logic is NOT easy so its gonna consume me for a while.
+Phase 2 will continue to be free until I feel its actually worth money, then it will be $5 USD to start.  At that point the public github will stop being updated with builds and link directly to steam/itchio.
 
 ## Development Path and Goals
 
