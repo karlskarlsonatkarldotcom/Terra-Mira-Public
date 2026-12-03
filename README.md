@@ -79,6 +79,11 @@ UP NEXT IS
 ### CONSTRUCTION/BUILDING EXPANSION
 Already done, read about it here (https://terramiradev.itch.io/terra-mira/devlog/1821148/buildings-and-construction)
 
+### LIGHTING
+A advanced and highly performant lighting engine has been added (https://www.youtube.com/watch?v=TkNULPb42d4)
+
+its an early draft but looks kind of great honestly and sends most of the work to the GPU.  Will absolutely be adding vision fields/LOS/FOW systems on top of this.
+
 ### PAIN
 Pain will be added in a form similar to CDDA, a 0 to 100 bucket that with another TIERED PENALTY SYSTEM and hook into the wound system for each different wound/damage type
 
