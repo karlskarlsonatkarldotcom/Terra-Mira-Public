@@ -80,7 +80,7 @@ UP NEXT IS
 Already done, read about it here (https://terramiradev.itch.io/terra-mira/devlog/1821148/buildings-and-construction)
 
 ### LIGHTING
-A advanced and highly performant lighting engine has been added (https://www.youtube.com/watch?v=TkNULPb42d4)
+A advanced and highly performant lighting engine has been added (https://www.youtube.com/watch?v=MTvtbcXuqg0)
 
 its an early draft but looks kind of great honestly and sends most of the work to the GPU.  Will absolutely be adding vision fields/LOS/FOW systems on top of this.
 
