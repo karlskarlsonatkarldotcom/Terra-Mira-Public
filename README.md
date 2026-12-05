@@ -84,6 +84,15 @@ A advanced and highly performant lighting engine has been added (https://www.you
 
 its an early draft but looks kind of great honestly and sends most of the work to the GPU.  Will absolutely be adding vision fields/LOS/FOW systems on top of this.
 
+### AUDIO
+An audio system has been added, currently just for ambiant sounds.  The foundation is made of a 2 channel ambiant bed, one for very soft/basic wind/air type sounds and another for more active fauna/wind type sounds.  There are additional chance based slots for stingers like wolf howls/owl hoots.  The stingers aren't implemented yet I still need to find/make some lol.  I have a few dozen hours of experience with Reaper/Surge XT so it shouldn't take long to chop these up.  Freesound.org is very based and has some real high quality stuff under CC0 and CCBY.
+
+There's crossfade logic for loops and I'm paying close attention to what is soft/white noise tier and repeatable, and what is NOT repeatable/potentially annoying lol.
+
+There's a state tracker for day/night as well as indoor/outdoor/underground.  I have ideas for how to add more active/event driven/positional noises as well, like combat noises and dogs/cats/animal noises from actual animal entities (when implemented)
+
+I'm not gonna go crazy with this for now I just wanted to get some ambiant noises in to compliment the lighting/shadows.  After this back to game systems.
+
 ### PAIN
 Pain will be added in a form similar to CDDA, a 0 to 100 bucket that with another TIERED PENALTY SYSTEM and hook into the wound system for each different wound/damage type
 
