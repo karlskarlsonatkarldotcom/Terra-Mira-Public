@@ -91,10 +91,7 @@ There's crossfade logic for loops and I'm paying close attention to what is soft
 
 There's a state tracker for day/night as well as indoor/outdoor/underground.  I have ideas for how to add more active/event driven/positional noises as well, like combat noises and dogs/cats/animal noises from actual animal entities (when implemented)
 
-I'm not gonna go crazy with this for now I just wanted to get some ambiant noises in to compliment the lighting/shadows.  After this back to game systems.
-
-### PAIN
-Pain will be added in a form similar to CDDA, a 0 to 100 bucket that with another TIERED PENALTY SYSTEM and hook into the wound system for each different wound/damage type
+I'm not gonna go crazy with this for now I just wanted to get some ambiant noises in to compliment the lighting/shadows.  IDK how OBS works yet so there won't be clips of this for a while plus I need to fine tune the current sounds so they're not annoying.  After things are better quality I'll upload this as 0.2.5
 
 ### CONTENT PASS AND PHASE 1 WRAP UP
 I'll be doing a general pass/long playtesting period to see how everything feels/works together.  Adding new things and tweaking existing things as needed so everything feels fun and satisfying.
