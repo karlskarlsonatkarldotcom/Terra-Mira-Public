@@ -72,26 +72,18 @@ There is a help card in the game that explains the controls and has more informa
 https://discord.gg/VPCpfkkDzW
 
 ## WHAT I'M CURRENTLY WORKING ON
-0.2.4 is OUT
+0.2.5 is OUT
 
 UP NEXT IS
 
-### CONSTRUCTION/BUILDING EXPANSION
-Already done, read about it here (https://terramiradev.itch.io/terra-mira/devlog/1821148/buildings-and-construction)
+### MEDIC AI
+NPCs who will spawn conditionally during/after the raid.  the first wave should be 3 medics and spawn when 1/2 of the big raid greenskins have been killed.  their goal should be to find the most wounded comitatenses, temporarily "claim" them as minions similar to how the player has minions, assist/drag them to a spot away from the fighting, and heal them.
 
-### LIGHTING
-A advanced and highly performant lighting engine has been added (https://www.youtube.com/watch?v=MTvtbcXuqg0)
+### PAIN
+Another tiered penalty 0 - 100 bar that hooks into numerous systems.  Will be dynamic based on body part damage and also wounds/damage types.
 
-its an early draft but looks kind of great honestly and sends most of the work to the GPU.  Will absolutely be adding vision fields/LOS/FOW systems on top of this.
-
-### AUDIO
-An audio system has been added, currently just for ambiant sounds.  The foundation is made of a 2 channel ambiant bed, one for very soft/basic wind/air type sounds and another for more active fauna/wind type sounds.  There are additional chance based slots for stingers like wolf howls/owl hoots.  The stingers aren't implemented yet I still need to find/make some lol.  I have a few dozen hours of experience with Reaper/Surge XT so it shouldn't take long to chop these up.  Freesound.org is very based and has some real high quality stuff under CC0 and CCBY.
-
-There's crossfade logic for loops and I'm paying close attention to what is soft/white noise tier and repeatable, and what is NOT repeatable/potentially annoying lol.
-
-There's a state tracker for day/night as well as indoor/outdoor/underground.  I have ideas for how to add more active/event driven/positional noises as well, like combat noises and dogs/cats/animal noises from actual animal entities (when implemented)
-
-I'm not gonna go crazy with this for now I just wanted to get some ambiant noises in to compliment the lighting/shadows.  IDK how OBS works yet so there won't be clips of this for a while plus I need to fine tune the current sounds so they're not annoying.  After things are better quality I'll upload this as 0.2.5
+### MATERIAL GATHERING
+Material sources like trees, rocks, and other renewables will be added to compliment the crafting and construction systems.
 
 ### CONTENT PASS AND PHASE 1 WRAP UP
 I'll be doing a general pass/long playtesting period to see how everything feels/works together.  Adding new things and tweaking existing things as needed so everything feels fun and satisfying.
