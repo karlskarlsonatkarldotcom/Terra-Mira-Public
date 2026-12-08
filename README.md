@@ -88,7 +88,7 @@ Material sources like trees, rocks, and other renewables will be added to compli
 ### CONTENT PASS AND PHASE 1 WRAP UP
 I'll be doing a general pass/long playtesting period to see how everything feels/works together.  Adding new things and tweaking existing things as needed so everything feels fun and satisfying.
 
-Then I'm gonna put a bow on phase 1 and launch a steam page with 0.2.5 as the permanent demo.  There will be a few updates/fixes after that like JSON updates for modding/player customization and other UI stuff, but after pain and a bit more content/spells/items are added thats the end of phase 1 content/system wise.
+Then I'm gonna put a bow on phase 1 and launch a steam page with whatever version I land on as the permanent demo.  There will be a few updates/fixes after that like JSON updates for modding/player customization and other UI stuff, but after pain and a bit more content/spells/items are added thats the end of phase 1 content/system wise.  This demo will very likely not have player UI/logic for construction/advanced crafting.
 
 Phase 2 will begin with a map expansion, expanded building/crafting, hunger/food, and material gathering and updates from there will be much more colony sim focused vs combat/roguelike focused for a while.  Basically, I feel there's plenty of content/systems supporting combat in the game, and very few supporting non-combat so thats the first thing I wanna fix in phase 2.  
 
