@@ -82,8 +82,28 @@ NPCs who will spawn conditionally during/after the raid.  the first wave should 
 ### PAIN
 Another tiered penalty 0 - 100 bar that hooks into numerous systems.  Will be dynamic based on body part damage and also wounds/damage types.
 
-### MATERIAL GATHERING
-Material sources like trees, rocks, and other renewables will be added to compliment the crafting and construction systems.
+### ACTION ORDER LOGIC
+Actions are now formally categorized as either "instants" or "normals", and the difference is whether an actions outcome/effect will be processed immediately upon intent processing or after the full AP cost of the action is paid.  For example,
+
+Basic melee attacks are instant and deal their damage and any wounds/outcomes of that damage immediately upon intent validation regardless of APcost or debt.
+
+Spells are normal and their mana costs/effects/damage are manifested only after the entire AP cost of the spell has been paid, leaving room for interrupts on longer casts.
+
+Crafting, equipping items, building/repairing, and most other actions are normal actions unless specified.  Soon I'll be adding the CDDA style "crafting item in progress" logic so interrupted crafting can be resumed at any point.
+
+Abilities will be a case by case basis depending on the ability.  Things like counterspell and other abjuration reaction type things are also in the works.
+
+### OWNERSHIP
+Items now have owners which determines what needs to be hauled to a container and what can be kept on an actors person.  This logic also helps narrow search queries to only communal storage (chests/dropzones) and skip containers that are owned by an actor (mostly equipment pockets/smaller containers in their inventory.)  Ownership updates are currently handled soely by the new settlement manager.
+
+### SETTLEMENT MANAGER
+So the idea here is to have a single entity responsible for the maintenance and growth of a settlement as well as directing and caring for the actors within that settlement.  Currently the system only maintains a catalog of containers and items as well as their owners.  This allows actors to take care of themselves and then simply broadcast their need for more complex actions, like if they have empty equip slots they want to fill.
+
+### AUTO EQUIP LOGIC
+Actors within a settlement will now seek to auto equip themselves for any empty equip slots that the settlement can fill.  Currently this is only done by event, actors will not pulse this as the logic is fairly crunchy and actors might spend a few minutes finding and putting gear on so this should not be happening frequently.  The player can request undead minions auto equip themselves via a button in the actor status menu and the settlement can conditionally request assigned actors to do it.
+
+### FOLLOWER/MINION JOB BUTTONS
+Hauling, cleaning, and building can now be toggled on/off for each minion in the actor status menu.  This should be fine for the current low minion/follower counts.  In the future there will be a settlement management menu that will make this more centralized and easier to deal with large follower counts.
 
 ### CONTENT PASS AND PHASE 1 WRAP UP
 I'll be doing a general pass/long playtesting period to see how everything feels/works together.  Adding new things and tweaking existing things as needed so everything feels fun and satisfying.
