@@ -76,11 +76,14 @@ https://discord.gg/VPCpfkkDzW
 
 UP NEXT IS
 
+### SELF CARE LOGIC
+AI logic has been added so that they will disengage from combat if possible and tend to their wounds when certain thresholds have been reached.  Currently those are >750 pain, actual constitution < 50% baseline constitution, or a bleed rate which yields less than 10 minutes of life remaining.  Then once a safe position has been reached, they will try to heal themselves according to a priority list.
+
 ### MEDIC AI
-NPCs who will spawn conditionally during/after the raid.  the first wave should be 3 medics and spawn when 1/2 of the big raid greenskins have been killed.  their goal should be to find the most wounded comitatenses, temporarily "claim" them as minions similar to how the player has minions, assist/drag them to a spot away from the fighting, and heal them.
+Added NPCs who will spawn conditionally during/after the raid. Their goal is to find the most wounded friendlies, temporarily "claim" them as minions similar to how the player has minions, get them to a spot away from the fighting, and heal them.  If the target is incapacitated or very slow due to injuries, they can be dragged/assisted by the medic.  If the target is able to remove themselves from combat, medics can force injured targets to use combat flee instead of the medic getting near hostiles. 
 
 ### PAIN
-Another tiered penalty 0 - 100 bar that hooks into numerous systems.  Will be dynamic based on body part damage and also wounds/damage types.
+Another tiered penalty 0 - 1000 bar that hooks into numerous systems and is added to dynamically based on body part damage and wounds/damage types.  Reduces over time and spells have been updated to help address/reduce pain.
 
 ### ACTION ORDER LOGIC
 Actions are now formally categorized as either "instants" or "normals", and the difference is whether an actions outcome/effect will be processed immediately upon intent processing or after the full AP cost of the action is paid.  For example,
@@ -104,6 +107,9 @@ Actors within a settlement will now seek to auto equip themselves for any empty 
 
 ### FOLLOWER/MINION JOB BUTTONS
 Hauling, cleaning, and building can now be toggled on/off for each minion in the actor status menu.  This should be fine for the current low minion/follower counts.  In the future there will be a settlement management menu that will make this more centralized and easier to deal with large follower counts.
+
+### UNIVERSAL CLAIMS
+The logic for claiming something to be worked on has been standardized across all systems.  This handles any logic that needs to "claim" another entity for any reason, such as hauling, equipping (like through an auto equip function), corpses being reanimated, repairing/constructing buildings, and should cover any other function where an actor could be thought of to "be working with something" so that other actors don't interfere with that something.
 
 ### CONTENT PASS AND PHASE 1 WRAP UP
 I'll be doing a general pass/long playtesting period to see how everything feels/works together.  Adding new things and tweaking existing things as needed so everything feels fun and satisfying.
