@@ -1,0 +1,117 @@
+# COMBAT
+Total HP is a composite combination of body part health.  Body parts are divided into head, torso, and limbs (2 arms, 2 legs for humanoids.)  Body part HP is determined by a combination of character level, constitution, species, and class (species/class stuff not fully implemented yet but tracked under the hood)
+
+Combat is based on D&D style rolls, specifically Pathfinder 1e.  HR, AC, DR, and crits all work the same as Pathfinder.  Body part hit is determined by a 2nd d20 roll after the AC check.  Head hits are rare, limb hits are most common.  Body parts are mangled when brought to 0 HP, and limbs can be severed if overkilled at 200% current part HP.  Mangled/severed parts incur debuffs and further hits on severed/mangled limbs are redirected to the torso.  Attacks against a mangled torso deals direct constitution damage at 1/4 rate rounded down, so 10 damage to 0 HP torso would deal 2 constitution damage.
+
+Blood is also modeled on a tiered penalty system,
+
+100%, no issues
+80%, -1 all stats
+60%, -2 all stats, 20% movement AP reduction
+40%, -4 all stats, 40% movement AP reduction, -20% universal AP reduction
+20%, unconsciousness (actor cannot act until blood recovers to at least 40%)
+0% = death
+To be clear this isn't actually 0% blood remaining, this is just when the amount of blood left would cause death (30-50% actual blood remaining is the general IRL range for humans for example).
+
+Death only occurs when a creatures head is mangled, their constitution drops to 0, or they lose enough blood.  Total HP is mostly a booking stat and is not directly impacted by combat, all health changes are done to body parts in game.
+
+# DAMAGE TYPES
+The current damage types are sharp, blunt, pierce, and magical.  Magical is a generic placeholder for more granular types to come later, but the physical types are hooked into the pain/wound/DR systems and produce varied results.  
+
+Sharp bleeds more, is less painful, can sever, and is well blocked by heavy armor.
+Blunt does not bleed, is much more painful, cannot sever, and is not very well blocked by any armor.
+Pierce bleeds moderately, is moderately painful, cannot sever, and is decently blocked by armor, and critical pierce wounds cause an additional stat debuff depending on the body part hit.
+
+# WOUNDS
+Wounds are applied to body parts via direct damage relative to the parts current HP,
+if an attack does less than 15% CURRENT HP of limb = no wound
+15 - 30% of CURRENT HP = light wound
+30 - 90% = moderate wound
+90 - 100% = critical wound
+
+This is relative to current HP vs max HP so wounds become easier to apply as the body part gets more damaged.
+
+# STAMINA
+Stamina has a tiered penalty system as follows,
+
+80 - 100% stamina = no issues
+60 - 80% stamina = post peak performance, -10% AP and moveAP generation
+40 - 60% stamina = winded, -20% AP and moveAP generation, -1 derived stats (AC, HR, natural DR)
+20 - 40% stamina = out of breath, -30% AP and moveAP gen, -2 derived stats, -1 str/dex
+1 - 20% stamina = breathless, -40% AP and moveAP gen, -2 derived stats, -2 str/dex
+0% stamina = pushed too far, same as previous tier but also applies an additional debuff that lasts for 1 hour "over exerted" which reduces exert threshold by 10%
+
+# EXERT THRESHOLD
+The standard exert threshold is 80% of baseline AP generation.  If an actors baseline (attribute derived, excluding temp buffs/equipment bonuses) APgen is 100, then the exert threshold is 80.  Spending more AP than the threshold in one second will burn stamina by the difference.  Spending less will recover stamina by the difference.
+
+If the 100 APgen actor with 80 exert threshold spends 100 AP, they burn 20 stamina.  If they spend 60 AP and end their turn, they gain 20 stamina due to being 20 under the threshold.  If they go into AP debt on a big attack, the debt amount is added to the stamina burn.
+
+This is the only thing that determines natural stamina burn/regen, its 100% driven by AP management.  Beyond this are haste effects which come in two types, lesser and greater haste.  The only difference is whether the haste spell scales exert threshold with the increase in AP generation.  Lesser haste spells do not scale the exert threshold but do increase AP generation/maximums, which means they can burn stamina quicker BUT they are still faster than normal.  The value of increased AP gen usually outweighs the potential stamina problems.
+
+Greater haste scales exert threshold appropriately; if a 100 AP gen actor puts on boots of greater haste that add +50 AP gen/max, that is a 50% increase to overall AP generation.  The greater haste will scale the exert threshold up by the same 50%, from 80 to 120, allowing for up to 120 stamina regen per turn and 120 AP spent per turn with no stamina loss.
+
+## ENERGY/REST
+Energy is a bar that drains from 100% to 0% in 17 hrs naturally while awake and recovers from 0 to 100% in 7 hours of sleeping.  The math is roughly ~6% per hour baseline drain rate and ~14% per hour baseline recovery rate while sleeping.  The bar being at 0 represents someone who is very tired but not debilitatingly so.  This bar can go into debt, up to -100, which represents fatigue/exhaustion.  This is tiered at intervals of 15 starting at -15
+
+-15 = Fatigued, -10% to all regeneration (health, blood, mana)
+-30 = Deeply fatigued, -20% to all regeneration, -10% to all generation (AP and moveAP), -1 to all attributes (except constitution)
+-45 = Exhausted, -30% to all regeneration, -20% to all generation, -2 to all attributes (except constitution), -1 to all derived stats (AC, HR, natural DR)
+-60 = Deeply exhausted, -40% to all regeneration, -30% to all generation, -3 to all attributes (except constitution), -2 to all derived stats (AC, HR, natural DR)
+-75 = Barely conscious, -50% to all regeneration, -40% to all generation, -4 to all attributes (except constitution), -4 to all derived stats (AC, HR, natural DR)
+-90 = Unconscious, same as previous tier but adds a debuff that has a random timer from 0 to 20 seconds that knocks the actor unconscious when expiring.  This is a special unconsciousness that will not expire under any circumstances until the actor is back to at least -15 energy.  The only way to "heal" something like this is a spell that restores the actors energy
+-100 = immediate blackout into that special unconsciousness regardless of the debuff timer.  The only real difference between -90 and -100 is that the actor MIGHT have time to get somewhere safe before passing out.
+
+Stamina is hooked directly into energy at a ratio of 1000 stamina spent accruing 30 minutes of sleep debt, which comes out to ~7% energy.
+
+There are no weird restrictions on when you can sleep.  No thresholds or needing to be tired; just press T, select how long you want to sleep, and it goes.  The only thing I might add here is a slightly random wake up time influenced by how long you've slept; sleeping for longer should increase the variability of wake up timing.
+
+# PAIN
+Pain is a 0 - 1000 bar with the following penalties,
+
+0 - 50 = no issue
+51 - 250 = minor pain, -10% AP and moveAP gen
+251- 500 = moderate pain, -20% AP and moveAP gen, -1 to all stats except constitution, -1 to derived stats, -5% exert threshold
+501 - 800 = severe pain, -40% AP and moveAP gen, -2 to all stats except con, -2 to derived stats -10% exert threshold
+above 800 = catastrophic pain, -80% AP and moveAP gen, -4 to all stats except con, -4 to derived stats, -20% exert threshold
+
+Pain comes from body part damage and wounds.
+Body part pain is relative, for example if an arm takes 50% of its maxHP as damage, that adds 50 pain.  75% of maxHP as damage adds 70 pain.
+
+Wounds add pain depending on their severity and type.
+## BLUNT
+light wounds add 50 pain
+moderate wounds add 100 pain
+critical wounds add 200 pain
+
+## PIERCE
+light wounds add 30 pain
+moderate wounds add 60 pain
+critical wounds add 100 pain
+
+## SHARP
+light wounds add 20 pain
+moderate wounds add 40 pain
+critical wounds add 70 pain
+
+Body part damage pain decays at 200 per hour, but pain from wounds does NOT clear until the wound is healed.  Wounds are constant pain sources until healed.
+
+# NUTRITION
+Nutrition is an abstracted combination of calories, vitamins, and minerals.  It functions as a 1000 - 0 bar and is basically just another tiered penalty system to model malnutrition.  It drains at 1 point per hour and has some catch up/stablize logic to ensure that as long as actors are eating SOMETHING, even if its low nutrition like stale bread and gruel, they'll balance around moderately malnurished.  Full nourishment will require eating more nutritional foods, most of which will be complex crafted meals.
+
+the malnutrition timeline is as follows,
+
+0 - 12 hours - no issue
+12 - 24 hours - hungry (-5 mood debuff)
+24 - 60 hours - very hungry (-10 mood debuff, -1 int, -1 wis)
+60 hours - 150 hours - lightly malnourished (-15 mood debuff, -2 int/wis, -1 str/dex/con, -5%APgen, -5% exert)
+150 - 300 hours - moderately malnourished (-30 mood debuff, -4 int/wis, -2str/dex/con, -10%APgen, -10% exert)
+300 - 500 hours - severely malnourished (-50 mood debuff, -6 int/wis, -3 str/dex/con, -15%APgen, -15% exert)
+500 - 1000 hours - extremely malnourished (-70 mood debuff, -8 int/wis, -4 str/dex/con, -20%APgen, -20% exert)
+1000+ hours - starved (coma, apply previous tier debuffs plus a stacking -1 constitution debuff immediately and then once every additional hour, entity cannot act until all stacks of this debuff are gone and hunger is satiated (>0) (the entity must be fed/healed by another as they cannot act/eat on their own))
+
+To heal this debuff, either use restoration or feed the person (NPCs have basic logic to feed starving friendly actors, player UI functionality coming soon).  If the hunger bar is >0, then the debuff should be cleared at a rate of 1 stack per 30 minutes.
+
+# HUNGER
+Hunger is the behavior driver that will cause entities to look for food and is based partly on nutrition and partly on a specialized stomach pocket.  There's mastication/digestion logic that turns anything eaten into a generic "digesting food" entity that will be converted into nutrition over time.  Entities cannot eat if their stomach content volume is over max capacity.
+
+
