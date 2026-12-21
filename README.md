@@ -76,49 +76,17 @@ https://discord.gg/VPCpfkkDzW
 
 UP NEXT IS
 
-### SELF CARE LOGIC
-AI logic has been added so that they will disengage from combat if possible and tend to their wounds when certain thresholds have been reached.  Currently those are >750 pain, actual constitution < 50% baseline constitution, or a bleed rate which yields less than 10 minutes of life remaining.  Then once a safe position has been reached, they will try to heal themselves according to a priority list.
+### TEMPERATURE/WARMTH
+Basic global and point source temperature system.  This is not a hardcore temperature simulation, this is a lightweight abstraction of temperature with the sole purpose of immersion.  Currently only models a cold climate in winter, with highs around ~40F.
 
-### MEDIC AI
-Added NPCs who will spawn conditionally during/after the raid. Their goal is to find the most wounded friendlies, temporarily "claim" them as minions similar to how the player has minions, get them to a spot away from the fighting, and heal them.  If the target is incapacitated or very slow due to injuries, they can be dragged/assisted by the medic.  If the target is able to remove themselves from combat, medics can force injured targets to use combat flee instead of the medic getting near hostiles. 
+### VISION/FOW
+The lighting engine already kinda does this for the player, but FOV/LOS has been implemented in the game logic now as well.  There is a map memory system like CDDA that can be toggled on/off.  Cross z level combat is being worked on currently.
 
-### PAIN
-Another tiered penalty 0 - 1000 bar that hooks into numerous systems and is added to dynamically based on body part damage and wounds/damage types.  Reduces over time and spells have been updated to help address/reduce pain.
+### METAL WEAPON REFORGING
+The idea here is to be able to reforge the metal from looted weapons into nails/spikes with a smithy.  This gives a use for those excess weapons and a way to repair walls.
 
-### ACTION ORDER LOGIC
-Actions are now formally categorized as either "instants" or "normals", and the difference is whether an actions outcome/effect will be processed immediately upon intent processing or after the full AP cost of the action is paid.  For example,
-
-Basic melee attacks are instant and deal their damage and any wounds/outcomes of that damage immediately upon intent validation regardless of APcost or debt.
-
-Spells are normal and their mana costs/effects/damage are manifested only after the entire AP cost of the spell has been paid, leaving room for interrupts on longer casts.
-
-Crafting, equipping items, building/repairing, and most other actions are normal actions unless specified.  Soon I'll be adding the CDDA style "crafting item in progress" logic so interrupted crafting can be resumed at any point.
-
-Abilities will be a case by case basis depending on the ability.  Things like counterspell and other abjuration reaction type things are also in the works.
-
-### OWNERSHIP
-Items now have owners which determines what needs to be hauled to a container and what can be kept on an actors person.  This logic also helps narrow search queries to only communal storage (chests/dropzones) and skip containers that are owned by an actor (mostly equipment pockets/smaller containers in their inventory.)  Ownership updates are currently handled soely by the new settlement manager.
-
-### SETTLEMENT MANAGER
-So the idea here is to have a single entity responsible for the maintenance and growth of a settlement as well as directing and caring for the actors within that settlement.  Currently the system only maintains a catalog of containers and items as well as their owners.  This allows actors to take care of themselves and then simply broadcast their need for more complex actions, like if they have empty equip slots they want to fill.
-
-### AUTO EQUIP LOGIC
-Actors within a settlement will now seek to auto equip themselves for any empty equip slots that the settlement can fill.  Currently this is only done by event, actors will not pulse this as the logic is fairly crunchy and actors might spend a few minutes finding and putting gear on so this should not be happening frequently.  The player can request undead minions auto equip themselves via a button in the actor status menu and the settlement can conditionally request assigned actors to do it.
-
-### FOLLOWER/MINION JOB BUTTONS
-Hauling, cleaning, and building can now be toggled on/off for each minion in the actor status menu.  This should be fine for the current low minion/follower counts.  In the future there will be a settlement management menu that will make this more centralized and easier to deal with large follower counts.
-
-### UNIVERSAL CLAIMS
-The logic for claiming something to be worked on has been standardized across all systems.  This handles any logic that needs to "claim" another entity for any reason, such as hauling, equipping (like through an auto equip function), corpses being reanimated, repairing/constructing buildings, and should cover any other function where an actor could be thought of to "be working with something" so that other actors don't interfere with that something.
-
-### CONTENT PASS AND PHASE 1 WRAP UP
-I'll be doing a general pass/long playtesting period to see how everything feels/works together.  Adding new things and tweaking existing things as needed so everything feels fun and satisfying.
-
-Then I'm gonna put a bow on phase 1 and launch a steam page with whatever version I land on as the permanent demo.  There will be a few updates/fixes after that like JSON updates for modding/player customization and other UI stuff, but after pain and a bit more content/spells/items are added thats the end of phase 1 content/system wise.  This demo will very likely not have player UI/logic for construction/advanced crafting.
-
-Phase 2 will begin with a map expansion, expanded building/crafting, hunger/food, and material gathering and updates from there will be much more colony sim focused vs combat/roguelike focused for a while.  Basically, I feel there's plenty of content/systems supporting combat in the game, and very few supporting non-combat so thats the first thing I wanna fix in phase 2.  
-
-Phase 2 will continue to be free until I feel its actually worth money, then it will be $5 USD to start.  At that point the public github will stop being updated with builds and link directly to steam/itchio.
+### WOODWORKING
+A wooded area will be added to the map and able to be harvested for sticks/logs.  Sticks can be banded together into makeshift "sheets", and logs can be processed into planks.  This plus the nail reforging provides an additional way to repair/reconstruct walls.
 
 ## Development Path and Goals
 
