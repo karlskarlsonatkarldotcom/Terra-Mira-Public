@@ -31,6 +31,34 @@ if an attack does less than 15% CURRENT HP of limb = no wound
 
 This is relative to current HP vs max HP so wounds become easier to apply as the body part gets more damaged.
 
+# BUILDINGS
+Buildings have structural components, similar to CDDA vehicles.  Damage is dealt to these components directly and the hit dice are based on the component dimensions.  Components are categorized as structural/inner, outer, and support.  For walls/fences these components are planks, sheets, and nails.  These components are also needed to repair/rebuild.
+
+# ARMOR AND EQUIP LOAD
+Damage resistance exists on most equipment and is per damage type.  It functions just like D&D style DR, with a flat reduction after crits are calculated.  Some equipment covers more than one body part which is reflected in a coverage stat, which functions just like Kenshi.  A hauberk for example has 100% torso, 75% arm, and 25% leg coverage.  This means that its DR will apply to 100% of torso attacks, 75% of arm attacks, and 25% of leg attacks.  Armor also gives AC.
+
+Equipment can be layered according to a general inner/middle/outer schema.  The hauberk is a middle piece, and can fit between an arming gambeson and heavy plate armor.  Damage is done outer to inner layer.  Stacking DR on the same limb (like gauntlets + arm guard) incurs a small 10% penalty to the combined DR per # of stacks.
+
+Equip load is tracked and is influenced mostly by STR but also by CON.  Carrying/dragging can be done at up to 2x equip load.  The weight of the carried/dragged object is added to equip load directly.  The max penalty is at 200% and gives a -50% AP generation, -50% exert threshold debuff, which will make an actor very slow and tire very quickly.
+
+# ACTIONS
+Actions are categorized as either "instants" or "normals", and the difference is whether an actions outcome/effect will be processed immediately upon intent processing or after the full AP cost of the action is paid.  For example,
+
+Basic melee attacks are instant and deal their damage and any wounds/outcomes of that damage immediately upon intent validation regardless of APcost or debt.  Spells are normal and their mana costs/effects/damage are manifested only after the entire AP cost of the spell has been paid, leaving room for interrupts on longer casts.
+
+Crafting, equipping items, building/repairing, and most other actions are normal actions unless specified.  Soon I'll be adding the CDDA style "crafting item in progress" logic so interrupted crafting can be resumed at any point.
+
+# ACTION POINTS
+There are two types of action points, universal AP and movement AP.
+
+Universal AP can be used on any action and is referred to in game as just "AP".  Movement AP can only be used on movement and is spent first when movement actions are taken.  Standard actors have 100 AP generation and 30 movement AP generation, and moving one tile generally costs 100 AP.  Thus, 1 tile movement will take 30 moveAP and 70 AP, leaving the actor with 30 AP.  Jogging and sprinting add 270/670 movementAP per turn.  These numbers represent an average baseline of human movement speeds.  Walking is 1.3 m/s, jogging is ~3 m/s, sprinting is ~7 m/s.
+
+Turns are interleaved based on highest AP.  This means that at the start of each turn, the entity with the highest AP will go first.  After that entity has taken an action and paid an AP cost, the highest AP check is run again and that entity goes next.  If the original entity had high enough AP, they can still be the highest AP entity and will take a 2nd turn within that second/tick.  Then the highest AP check is run again until all relevant entities have spent their AP for that second.  Only then does the engine advance to the next second, repeating the process.
+
+So essentially AP generation is speed and AP max is initiative.  Most things that increase APgen also increase APmax, but some don't and will lead to situations where one second is not enough to completely refill your AP capacity.
+
+Interrupts are also possible with the instant/normal actions system.  Some spells have a large AP cost that could take an actor multiple seconds to finish.  Within that time they can be attacked and potentially stopped.
+
 # STAMINA
 Stamina has a tiered penalty system as follows,
 
@@ -114,4 +142,22 @@ To heal this debuff, either use restoration or feed the person (NPCs have basic 
 # HUNGER
 Hunger is the behavior driver that will cause entities to look for food and is based partly on nutrition and partly on a specialized stomach pocket.  There's mastication/digestion logic that turns anything eaten into a generic "digesting food" entity that will be converted into nutrition over time.  Entities cannot eat if their stomach content volume is over max capacity.
 
+# TEMPERATURE
+Temperature is a basic model of a colder climate in winter, with highs around 40F.  Global temperature is static and based on the time of day.  Point sources diffuse their temperatures outward and buildings with sufficient enclosure will form thermal zones that can accumulate temperature deltas from point sources vs the outside.  Besides point heat sources there will also be point cold sources at some point, and fire/ice spells will be hooked into the temperature system to form their damage types/wounds.
 
+# VISION/LIGHT
+The vision system takes values straight from the lighting engine to determine the lighting value of an actors current tile and the tile of a potential target.  Darkness applies AC and HR debuffs, as well as preventing crating/construction.  LOS is also modeled and actors in very dark areas cannot be seen easily.
+
+There is a FOW and layout memory system very similar to CDDA, which can be toggled on/off with "m".  The memory only shows buildings and general layout of the map and static buildings; all actors/items/furniture/corpses/etc... are hidden.
+
+# AI MANAGEMENT
+The player can have minions and followers.  Minions are summoned/reanimated entities and are under the complete control of the player.  They can be equipped/commanded at will and from any distance.  Followers are otherwise independent entities who are following the player due to circumstance.  They can be commanded but their inventories are their own and cannot be interacted with currently.
+
+All control/inventory management of other entities is done in the actor status menu, default key 'tab'.
+
+# AI BEHAVIORS
+There are currently four NPC archetypes; combat, courier, worker, and medic.
+
+Combat AI will go to a point or follow an entity and engage all nearby hostiles.  Couriers will deliver supplies near the inn entrance.  Workers will haul items to chests/dropzones, haul corpses to a designated zone, clean blood, and reconstruct buildings.  Medics will seek injured friendlies and move them to a safe place to heal them.
+
+There is also a basic self healing routine that will cause an actor to disengage from a fight to heal given certain damage thresholds.
