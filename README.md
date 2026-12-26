@@ -65,7 +65,8 @@ Plane is my custom C++ ECS engine using spdlog for logging and SDL3/Dear imgui f
 
 There is a help card in the game that explains the controls and has more information
 
-<img width="2560" height="1440" alt="First view" src="https://github.com/user-attachments/assets/a4f50eee-ab7e-4704-b0f0-1c2f466cb635" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/02158e30-efd2-45d5-939d-1cddbe5a8903" />
+
 
 **IF YOU WANT TO DISCUSS THE GAME OR ASK ME QUESTIONS**
 
