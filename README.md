@@ -72,21 +72,9 @@ There is a help card in the game that explains the controls and has more informa
 https://discord.gg/VPCpfkkDzW
 
 ## WHAT I'M CURRENTLY WORKING ON
-0.2.5 is OUT
+0.2.7 is OUT
 
-UP NEXT IS
-
-### TEMPERATURE/WARMTH
-Basic global and point source temperature system.  This is not a hardcore temperature simulation, this is a lightweight abstraction of temperature with the sole purpose of immersion.  Currently only models a cold climate in winter, with highs around ~40F.
-
-### VISION/FOW
-The lighting engine already kinda does this for the player, but FOV/LOS has been implemented in the game logic now as well.  There is a map memory system like CDDA that can be toggled on/off.  Cross z level combat is being worked on currently.
-
-### METAL WEAPON REFORGING
-The idea here is to be able to reforge the metal from looted weapons into nails/spikes with a smithy.  This gives a use for those excess weapons and a way to repair walls.
-
-### WOODWORKING
-A wooded area will be added to the map and able to be harvested for sticks/logs.  Sticks can be banded together into makeshift "sheets", and logs can be processed into planks.  This plus the nail reforging provides an additional way to repair/reconstruct walls.
+Up next is a slight map expansion with a forest area to the southeast and woodworking to make building supplies, building job designations and logic, and more settlementAI expansion.  Then hooking all of that into the player UI through crafting/context menus.  THEN player automation buttons so we can toggle auto behaviors like haul/clean/harvest/refine for the player character.
 
 ## Development Path and Goals
 
