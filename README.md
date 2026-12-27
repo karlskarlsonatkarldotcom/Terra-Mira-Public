@@ -95,20 +95,13 @@ So I tried making some art assets.  The arming sword turned out fine but the pro
 
 Again, to clarify, I WILL NOT be using AI generated art/assets of any kind.
 
-### Phase 1 - Testing Room - Current Phase
+### Phase 1 - Testing Room - Complete
 
-Phase 1 is well into development
+Phase 1 is done.  The scope of this phase was to create a small testing area and organically add systems/refine/refactor/repeat.
 
-in addition to what was mentioned above I am working on the following:
+With the 0.2.7 release the foundational modeling systems are complete.  Stamina, blood, energy/fatigue, encumbrance, warmth, pain, hunger/digestion, temperature, and vision are currently modeled and working well together.  Mood/morale is planned for the near future once settlementAI gets a bit more logic.
 
-* more items and spells
-* expanding the playable area to include a procedural cave dungeon under the basement cave area
-* filling that cave dungeon with loot and new, stronger enemies
-* expanded combat system to simulate limbs and blood, with wounds and debuffs
-* a verbose combat log inspired by Dwarf Fortress
-* Traits skills and abilities
-* an advanced inventory management window/system similar to CDDAs
-* and more
+Combat (including cross z level combat), basic NPC behaviors like hauling/cleaning and more complex behaviors like auto equipping/self healing are all functioning with few edge cases.
 
 ---
 
