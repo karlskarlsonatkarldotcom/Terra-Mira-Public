@@ -95,6 +95,8 @@ So I tried making some art assets.  The arming sword turned out fine but the pro
 
 Again, to clarify, I WILL NOT be using AI generated art/assets of any kind.
 
+---
+
 ### Phase 1 - Testing Room - Complete
 
 Phase 1 is done.  The scope of this phase was to create a small testing area and organically add systems/refine/refactor/repeat.
@@ -109,44 +111,26 @@ There is a basic suite of items/equipment and the gameplay loop includes light w
 
 ### Phase 2 - Wizard Tower
 
-The second phase will be a wizard tower colony sim similar to Rimworld. The idea is to expand the map from the Inn to a Rimworld sized map and refactor things as needed. After the phase 1 systems work with the bigger map I will implement Rimworld esque mechanics like building (and dynamic building destruction), more complex entity stats (hunger, morale, sleep), and expanded gameplay loop with raids based on "wealth" and other map events. Also during this phase the existing phase 1 systems will be greatly expanded (more spells, more friendlies, more enemies, items, gear, materials, crafting, etc...)
+Phase 2 is the colony sim phase.  The map will constantly be expanded until it allows for an organic and realistically sized village with resource availability and wildlife.
+
+Permanent NPCs are implemented in a basic form and settlementAI has logic to balance them between reforging and woodworking duties.  The current goal is to establish a basic loop for harvesting materials needed to build walls/fences, then add building job designation logic similar to Rimworld so NPCs will haul materials to the location and then build.  Then once all that logic is functioning I'll be hooking it up to the player via buttons.  Just press a button and your character will auto haul/clean/equip/craft etc...
+
+Then repeating this process until the game is a colony sim.  More crafting, more items, resources, spells, enemies, friendlies, raids.
 
 ---
 
 ### Phase 3 - Expanded Map
 
-The third phase will be another map expansion and the addition of towns and dungeons. The idea is to create a hand crafted map with specific landmarks and POI in an attempt to create a realistic slice of high fantasy life. I have pages written on lore and world building and a rough idea of how this should look. This phase will have more systems expansions like phase 2 but will mostly focus on exploration expansions. Towns, villages, cities, dungeons, hostile fortresses, and so on. Some of these will be handcrafted but here I will be using procedural generation for some things (villages, bandit camps, and dungeons etc...)
-
-An additional focus of phase 3 is the implementation of the "settlement" and palace manager system. Long story short, I want certain POIs to be living, expanding regions on the map. The actors in these regions should be governed by a palace manager who acts like any AI opponent would in any RTS with the actors as their units. Actors will have their own routines and needs but will also have times when they are idle. The palace manager will then take over and direct them towards settlement needs.
-
-Settlements will also act as behavioral and pathfinding leashes for their inhabitants as well as major pathfinding landmarks for the open world hierarchical pathfinding system.
+Phase 3 is my dream of having a static map with multiple settlements all surviving and expanding at once.  Like an RTS skirmish game vs AI with all the mechanics described above.  Each settlement is it's own entity trying to expand and win, but each unit is also their own entity trying to survive.  Phase 3 is also many years away and is mostly wishful thinking until phase 2 is complete.
 
 ---
 
-### Phase 4+ - Narrative/Exploration expansion
+### Multiplayer
 
-Once the hand handcrafted map and simulation mechanics are complete and functional it will be time for Narrative expansion, with implementation of world building/mythology/factions. I have ideas for some storylines involving the beings from the creation myth and their plans. Also this phase involves additional exploration expansion with other map regions acting similar to Rimworlds multiple base functionality. Planar travel also offers some fun late game potential.
+I want multiplayer but I also want to finish the game in my lifetime so it won't be worked on at all until phase 2 is 100% complete.  But I am still thinking about it lol.  My engine design is already trending towards multiplayer compatibility by accident.  Game logic is single threaded and deterministic.  All actions/intents are buffered and processed sequentially followed by designated structural flush points.  This pipeline is used by both the player and NPCs; i.e. the engine treats players the exact same as NPCs for almost all game/combat logic.  I'm planning for complex, multi step control mechanisms and automation logic which helps cut down in singular inputs.
 
----
+Combining all of that with lockstep pulse based multiplayer SHOULD work.  We'll see in a few years lol.
 
-MULTIPLAYER
-------------
-
-So I have multiplayer designed too.  I think it should work but I won't try implementing it until phase 2 is complete.  Here's the gist:
-
-Detaching tick progression from the player and onto a 0.6 - 1 second server pulse.  Player inputs are queued into the intent processing pipeline; the same one NPCs use except stored in a list to allow for queuing multiple inputs.  Intents are processed in strict receive order which eliminates race conditions.  Movement/action conflicts would have existing solutions from NPC work/testing.
-
-Regarding fast forwarding I have two ideas, consensus time skipping and player pawn routines.
-
-Consensus time skipping is the easiest and most straight forward.  There will be times when all players are locked in a long action (sleep, crafting, meditation etc...)  The systems can identify when all players are locked in and can prompt them to increase speed.  All the existing interrupt structure would already exist so that the speed would come back down to 1 when needed.
-
-Player pawn routines is not multiplayer specific but it certainly solves the fast forwarding issue.  I will be working on surfacing the NPC behavior routines to the player for use when wanted. i.e., the player should be able to flip a switch and activate "pawn mode" to automate their character.  With the ECS structure this is literally just component additions.
-
-Further I want to develop tools so that these "pawn modes" can be configured and customized.  For example a breakfast routine that you flip on after waking up that has your character gather food ingredients, cook, eat, clean, organize, and then prompt you for further input.  All of this would take around 6-7 keystrokes in CDDA JUST for the gathering ingredients/cooking/eating part.  Add movement, organizing, storing leftovers and its 20+ keystrokes.  Every time you wake up.
-
-For combat I want to implement a logic waterfall type thing like Dragon Age Origins has.  Simple to start but we'll see how it can be expanded.  This is mostly so that the player can edit their controlled minions/pawns routines and do what they want in combat, but it can make multiplayer combat work in higher game speeds as well.  Or just use it at normal speed why not.
-
-So I think this should work just fine.  Like I said I won't sincerely try to implement any of this until phase 2 is complete but as far as I can tell this should work lol.
 
 ---
 
