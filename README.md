@@ -99,9 +99,11 @@ Again, to clarify, I WILL NOT be using AI generated art/assets of any kind.
 
 Phase 1 is done.  The scope of this phase was to create a small testing area and organically add systems/refine/refactor/repeat.
 
-With the 0.2.7 release the foundational modeling systems are complete.  Stamina, blood, energy/fatigue, encumbrance, warmth, pain, hunger/digestion, temperature, and vision are currently modeled and working well together.  Mood/morale is planned for the near future once settlementAI gets a bit more logic.
+With the 0.2.7 release the foundational modeling systems are complete.  Stamina, blood, energy/fatigue, encumbrance, temperature, pain, hunger/digestion, and vision are currently modeled and working well together.  Mood/morale is planned for the near future once settlementAI gets a bit more logic.
 
 Combat (including cross z level combat), basic NPC behaviors like hauling/cleaning and more complex behaviors like auto equipping/self healing are all functioning with few edge cases.
+
+There is a basic suite of items/equipment and the gameplay loop includes light wave survival, cave clearing, and a large raid.
 
 ---
 
