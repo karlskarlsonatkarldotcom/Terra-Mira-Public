@@ -79,58 +79,21 @@ Up next is a slight map expansion with a forest area to the southeast and woodwo
 
 ## Development Path and Goals
 
-So this is a long term passion project like DF or CDDA. The actual development process is broken up into phases, each with their own scope and completion metrics.
-
-Essentially I will be doing semi development cycles for each phase, so phase 1 will have a pre-alpha stage, alpha stage, and beta stage (I will be adding at least a tileset, maybe some audio no promises)
-
-However, once a phase is beta complete I will be moving onto the next phase instead of polishing/gold standardizing.
+So this is a long term passion project like DF or CDDA. The actual development process is broken up into phases, each with their own scope.
 
 ### Phase 0 - Design - Complete
 
-Creation myth lore is complete and distinguished from Pathfinder.
+Creation myth lore is complete and distinguished from Pathfinder.  Setting/world building is solid enough for the gameplay setting and will be expanded.
 
-Combat mechanics are based on Pathfinder 1e with some adjustments/exceptions. The spell slot system has been translated into mana. There is a stamina system similar to CDDA but more forgiving/workable due to magic/enchanted gear etc...
+Mechanics/system outlines can be viewed in the manual text file.
 
-There is a limb system and an injury system that replaces the crit system, and a blood system meant to compliment the limb/wound system and act as a "total health pool" in a sense.
+Audio has a dedicated engine and it turns out hunting for good free sound clips and chopping/mixing is pretty fun.  The scope of this is just ambient sounds for now but I'll probly experiment with more acute/event based stuff too.
 
-World mechanics are modeled off of CDDA with a focus on being high fantasy and D&D based. There are many aspects of CDDA that should not be adopted and I am very aware of that lol.
+Narrative design will be very limited until phase 3 when the map is expanded. I have plenty of ideas and notes but their presence in game will be sparse at least until phase 2 is well established.
 
-The core gameplay loop is basically just Rimworld + CDDA, with the colony sim aspects being optional if you really don't want that. The game will be playable as a basic roguelike, with towns and dungeons and loot and stats.
+So I tried making some art assets.  The arming sword turned out fine but the process was weirdly stressful trying to figure out what looks good.  Then I tried making an 3/4 top down angled view of a chest container and my brain started to fracture.  Please enjoy the squares for now.
 
-It will also not require the player to be magic capable, you can play however you want as long as I've implemented it.
-
-Sound design will be minimal. I want to record my own high quality ambient sounds but this is not a promise lol and I don't know how it will pan out.
-
-Narrative design will be very limited until phase 3 when the map is expanded. I have plenty of ideas and notes but nothing will be implemented until then.
-
-Initial art design is towards the end of phase 1. It won't be a lot, likely just personal touch ups on some free 16x16 and 32x32 assets with generous licenses that I can find.
-
-As you can see I do want to do my own audio/art but I am not an artist and my skills lie elsewhere. We'll see how it goes.
-
-Again, to clarify, I WILL NOT be using AI generated art/audio/assets of any kind. I'd rather have colored squares and silence.
-
-I will focus on an early iteration of modding/player editing after phase 1 is complete.
-
-MULTIPLAYER
-------------
-
-So I have multiplayer designed too.  I think it should work but I won't try implementing it until phase 2 is complete.  Here's the gist:
-
-Detaching tick progression from the player and onto a 0.6 - 1 second server pulse.  Player inputs are queued into the intent processing pipeline; the same one NPCs use except stored in a list to allow for queuing multiple inputs.  Intents are processed in strict receive order which eliminates race conditions.  Movement/action conflicts would have existing solutions from NPC work/testing.
-
-Regarding fast forwarding I have two ideas, consensus time skipping and player pawn routines.
-
-Consensus time skipping is the easiest and most straight forward.  There will be times when all players are locked in a long action (sleep, crafting, meditation etc...)  The systems can identify when all players are locked in and can prompt them to increase speed.  All the existing interrupt structure would already exist so that the speed would come back down to 1 when needed.
-
-Player pawn routines is not multiplayer specific but it certainly solves the fast forwarding issue.  I will be working on surfacing the NPC behavior routines to the player for use when wanted. i.e., the player should be able to flip a switch and activate "pawn mode" to automate their character.  With the ECS structure this is literally just component additions.
-
-Further I want to develop tools so that these "pawn modes" can be configured and customized.  For example a breakfast routine that you flip on after waking up that has your character gather food ingredients, cook, eat, clean, organize, and then prompt you for further input.  All of this would take around 6-7 keystrokes in CDDA JUST for the gathering ingredients/cooking/eating part.  Add movement, organizing, storing leftovers and its 20+ keystrokes.  Every time you wake up.
-
-For combat I want to implement a logic waterfall type thing like Dragon Age Origins has.  Simple to start but we'll see how it can be expanded.  This is mostly so that the player can edit their controlled minions/pawns routines and do what they want in combat, but it can make multiplayer combat work in higher game speeds as well.  Or just use it at normal speed why not.
-
-So I think this should work just fine.  Like I said I won't sincerely try to implement any of this until phase 2 is complete but as far as I can tell this should work lol.
-
----
+Again, to clarify, I WILL NOT be using AI generated art/assets of any kind.
 
 ### Phase 1 - Testing Room - Current Phase
 
@@ -168,6 +131,27 @@ Settlements will also act as behavioral and pathfinding leashes for their inhabi
 ### Phase 4+ - Narrative/Exploration expansion
 
 Once the hand handcrafted map and simulation mechanics are complete and functional it will be time for Narrative expansion, with implementation of world building/mythology/factions. I have ideas for some storylines involving the beings from the creation myth and their plans. Also this phase involves additional exploration expansion with other map regions acting similar to Rimworlds multiple base functionality. Planar travel also offers some fun late game potential.
+
+---
+
+MULTIPLAYER
+------------
+
+So I have multiplayer designed too.  I think it should work but I won't try implementing it until phase 2 is complete.  Here's the gist:
+
+Detaching tick progression from the player and onto a 0.6 - 1 second server pulse.  Player inputs are queued into the intent processing pipeline; the same one NPCs use except stored in a list to allow for queuing multiple inputs.  Intents are processed in strict receive order which eliminates race conditions.  Movement/action conflicts would have existing solutions from NPC work/testing.
+
+Regarding fast forwarding I have two ideas, consensus time skipping and player pawn routines.
+
+Consensus time skipping is the easiest and most straight forward.  There will be times when all players are locked in a long action (sleep, crafting, meditation etc...)  The systems can identify when all players are locked in and can prompt them to increase speed.  All the existing interrupt structure would already exist so that the speed would come back down to 1 when needed.
+
+Player pawn routines is not multiplayer specific but it certainly solves the fast forwarding issue.  I will be working on surfacing the NPC behavior routines to the player for use when wanted. i.e., the player should be able to flip a switch and activate "pawn mode" to automate their character.  With the ECS structure this is literally just component additions.
+
+Further I want to develop tools so that these "pawn modes" can be configured and customized.  For example a breakfast routine that you flip on after waking up that has your character gather food ingredients, cook, eat, clean, organize, and then prompt you for further input.  All of this would take around 6-7 keystrokes in CDDA JUST for the gathering ingredients/cooking/eating part.  Add movement, organizing, storing leftovers and its 20+ keystrokes.  Every time you wake up.
+
+For combat I want to implement a logic waterfall type thing like Dragon Age Origins has.  Simple to start but we'll see how it can be expanded.  This is mostly so that the player can edit their controlled minions/pawns routines and do what they want in combat, but it can make multiplayer combat work in higher game speeds as well.  Or just use it at normal speed why not.
+
+So I think this should work just fine.  Like I said I won't sincerely try to implement any of this until phase 2 is complete but as far as I can tell this should work lol.
 
 ---
 
