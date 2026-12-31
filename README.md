@@ -77,7 +77,13 @@ https://discord.gg/VPCpfkkDzW
 ## WHAT I'M CURRENTLY WORKING ON
 0.2.7 is OUT
 
-Up next is a slight map expansion with a forest area to the southeast and woodworking to make building supplies, building job designations and logic, and more settlementAI expansion.  Then hooking all of that into the player UI through crafting/context menus.  THEN player automation buttons so we can toggle auto behaviors like haul/clean/harvest/refine for the player character.
+The map has been expanded to fully encompass the fort and the surrounding area.  A 4 level keep has been added and the perimeter has been extended around it.
+
+SettlementAI and bubbles have been implemented and I've moved most logic over to that.  Settlements operate on a 2 tier palace economy setup.  Settlers handle their own low level survival logic (hunger, pain, energy, stamina, warmth) and the settlement handles job assignments and item lookups.  Settlers simply broadcast that they are ready for work and the settlement assigns them as needed.
+
+WarbandAI and bubbles have also been implemented and the basement orc waves have been refactored to use those for scripting/group logic.  They will now leave the basement properly (kinda broken since vision update) and also kinda stay grouped sometimes.  Work in progress.
+
+Building designations have been added and combining all of these systems with the autonomous settlers is the current project.
 
 ## Development Path and Goals
 
